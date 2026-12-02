@@ -1,0 +1,101 @@
+{
+  "id": "us.cfpb.reg-x.loss-mitigation",
+  "title": "Regulation X: loss mitigation applications",
+  "jurisdiction": {
+    "level": "federal",
+    "country": "US",
+    "authority": "Consumer Financial Protection Bureau"
+  },
+  "applies_to": "Mortgage servicers, for a borrower's principal residence, subject to the exemptions in Regulation X.",
+  "regulation": {
+    "name": "Regulation X",
+    "citation": "12 CFR 1024.41"
+  },
+  "status_note": "The CFPB proposed replacing the application-based framework in July 2024 (89 FR 60204). As of the last_verified date that proposal had not been finalized, so the current section 1024.41 applies.",
+  "day_definitions": {
+    "days_excluding_weekends_and_holidays": {
+      "text": "Days excluding legal public holidays, Saturdays and Sundays.",
+      "citation": "12 CFR 1024.41(b)(2)(i)(B)",
+      "default_excludes": [
+        "saturday",
+        "sunday",
+        "us_federal_holiday"
+      ]
+    }
+  },
+  "clocks": [
+    {
+      "id": "acknowledge",
+      "description": "Acknowledge receipt in writing and state whether the application is complete or incomplete (and what is missing).",
+      "starts": "application_received",
+      "condition": "Application received 45 days or more before a foreclosure sale.",
+      "duration": {
+        "amount": 5,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "day_definition": "days_excluding_weekends_and_holidays",
+      "citation": "12 CFR 1024.41(b)(2)(i)(B)"
+    },
+    {
+      "id": "evaluate",
+      "description": "Evaluate the borrower for all available loss mitigation options and give written notice of the decision.",
+      "starts": "complete_application_received",
+      "condition": "Complete application received more than 37 days before a foreclosure sale.",
+      "duration": {
+        "amount": 30,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1024.41(c)(1)"
+    },
+    {
+      "id": "appeal_window",
+      "description": "Borrower's time to appeal a denial of a loan modification option.",
+      "starts": "denial_notice_provided",
+      "condition": "Complete application received 90 days or more before a foreclosure sale.",
+      "duration": {
+        "amount": 14,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1024.41(h)"
+    },
+    {
+      "id": "appeal_decision",
+      "description": "Decide the appeal and notify the borrower.",
+      "starts": "appeal_received",
+      "duration": {
+        "amount": 30,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1024.41(h)(4)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "pre_foreclosure_review",
+      "text": "No first notice or filing for foreclosure unless the loan is more than 120 days delinquent (subject to the listed exceptions).",
+      "citation": "12 CFR 1024.41(f)(1)"
+    },
+    {
+      "id": "dual_tracking",
+      "text": "If a complete application arrives more than 37 days before a sale, the servicer may not move for a foreclosure judgment or order of sale, or conduct a sale, until the listed conditions are met.",
+      "citation": "12 CFR 1024.41(g)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "12 CFR 1024.41, Loss mitigation procedures, CFPB",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1024/41/"
+    },
+    {
+      "label": "Rules on mortgage servicing, CFPB",
+      "url": "https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-servicers-handle-loss-mitigation-applications-on-time",
+  "last_verified": "2026-12-01"
+}

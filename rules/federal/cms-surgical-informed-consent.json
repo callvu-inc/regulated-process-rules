@@ -1,0 +1,48 @@
+{
+  "id": "us.cms.hospital-cop.surgical-informed-consent",
+  "title": "CMS hospital conditions of participation: informed consent before surgery",
+  "jurisdiction": {
+    "level": "federal",
+    "country": "US",
+    "authority": "Centers for Medicare & Medicaid Services"
+  },
+  "applies_to": "Hospitals participating in Medicare and Medicaid.",
+  "regulation": {
+    "name": "Hospital Conditions of Participation",
+    "citation": "42 CFR 482.51(b)(2); 42 CFR 482.13(b)(2); 42 CFR 482.24(c)(4)(v)"
+  },
+  "clocks": [],
+  "requirements": [
+    {
+      "id": "consent_in_chart",
+      "text": "A properly executed informed consent form for the operation must be in the patient's chart before surgery, except in emergencies.",
+      "citation": "42 CFR 482.51(b)(2)"
+    },
+    {
+      "id": "informed_decisions",
+      "text": "The patient or representative has the right to make informed decisions regarding care.",
+      "citation": "42 CFR 482.13(b)(2)"
+    },
+    {
+      "id": "medical_record",
+      "text": "The medical record must contain properly executed informed consent forms.",
+      "citation": "42 CFR 482.24(c)(4)(v)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "42 CFR 482.51, Surgical services, eCFR",
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-D/section-482.51"
+    },
+    {
+      "label": "Revisions and clarifications to hospital interpretive guidelines for informed consent, CMS",
+      "url": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/policy-memos-states-and-cms-locations/revisions-and-clarifications-hospital-interpretive-guidelines-informed-consent"
+    },
+    {
+      "label": "State Operations Manual Appendix A, Tag A-0955, revision 220 (2024), CMS",
+      "url": "https://www.cms.gov/files/document/r220soma.pdf"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-hospitals-complete-surgical-consent-before-the-procedure-day",
+  "last_verified": "2026-12-01"
+}

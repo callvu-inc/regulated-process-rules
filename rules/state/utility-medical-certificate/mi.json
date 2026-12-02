@@ -1,0 +1,49 @@
+{
+  "id": "us.mi.utility.medical-certificate",
+  "title": "Michigan: medical certificate protection from utility disconnection",
+  "jurisdiction": {
+    "level": "state",
+    "country": "US",
+    "state": "MI",
+    "authority": "Michigan Public Service Commission"
+  },
+  "applies_to": "Residential customers of Michigan electric and gas providers.",
+  "regulation": {
+    "name": "Michigan medical certificate rule",
+    "citation": "MCL 460.9s"
+  },
+  "clocks": [
+    {
+      "id": "postponement",
+      "description": "Postpone shutoff (or restore service) for a certified medical emergency or critical care customer.",
+      "starts": "certification_received",
+      "duration": {
+        "amount": 21,
+        "unit": "calendar_days",
+        "note": "Not more than 21 days per period."
+      },
+      "citation": "MCL 460.9s(1)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "extension_cap",
+      "text": "Further periods of not more than 21 days each, with additional certification, up to 63 days in any 12-month period per household member, and not more than 126 days per household per year.",
+      "citation": "MCL 460.9s(1)"
+    },
+    {
+      "id": "certificate_content",
+      "text": "The certification identifies the medical condition, any medical or life-supporting equipment used, and the period during which shutoff will aggravate the emergency.",
+      "citation": "MCL 460.9s(1)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "MCL 460.9s, Postponement of service shutoff (Michigan Legislature)",
+      "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-460-9s.pdf"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-utilities-prevent-disconnections-during-medical-holds",
+  "last_verified": "2026-12-01",
+  "note": "State rules also carry seasonal (winter or heat) protections and notice rules not covered here."
+}

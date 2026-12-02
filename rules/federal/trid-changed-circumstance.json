@@ -1,0 +1,103 @@
+{
+  "id": "us.cfpb.reg-z.trid.changed-circumstance",
+  "title": "TRID: revised Loan Estimate after a changed circumstance, and Closing Disclosure timing",
+  "jurisdiction": {
+    "level": "federal",
+    "country": "US",
+    "authority": "Consumer Financial Protection Bureau"
+  },
+  "applies_to": "Creditors in most closed-end consumer mortgage transactions secured by real property.",
+  "regulation": {
+    "name": "Regulation Z (TILA-RESPA Integrated Disclosure rule)",
+    "citation": "12 CFR 1026.19(e) and (f)"
+  },
+  "day_definitions": {
+    "business_day_general": {
+      "text": "A day on which the creditor's offices are open to the public for carrying on substantially all of its business functions.",
+      "citation": "12 CFR 1026.2(a)(6)",
+      "default_excludes": [
+        "saturday",
+        "sunday",
+        "us_federal_holiday"
+      ],
+      "note": "Override with the creditor's own calendar."
+    },
+    "business_day_specific": {
+      "text": "All calendar days except Sundays and the legal public holidays.",
+      "citation": "12 CFR 1026.2(a)(6)",
+      "default_excludes": [
+        "sunday",
+        "us_federal_holiday"
+      ]
+    }
+  },
+  "clocks": [
+    {
+      "id": "revised_loan_estimate",
+      "description": "Deliver a revised Loan Estimate after receiving information sufficient to establish a changed circumstance or other valid reason for revision.",
+      "starts": "changed_circumstance_information_received",
+      "duration": {
+        "amount": 3,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "day_definition": "business_day_general",
+      "citation": "12 CFR 1026.19(e)(4)(i)"
+    },
+    {
+      "id": "revised_le_before_consummation",
+      "description": "The consumer must receive the revised Loan Estimate no later than 4 business days before consummation (counted backwards).",
+      "ends": "consummation",
+      "duration": {
+        "amount": 4,
+        "unit": "business_days",
+        "excludes": [
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "direction": "before",
+      "day_definition": "business_day_specific",
+      "citation": "12 CFR 1026.19(e)(4)(ii)"
+    },
+    {
+      "id": "closing_disclosure_receipt",
+      "description": "The consumer must receive the Closing Disclosure no later than 3 business days before consummation (counted backwards).",
+      "ends": "consummation",
+      "duration": {
+        "amount": 3,
+        "unit": "business_days",
+        "excludes": [
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "direction": "before",
+      "day_definition": "business_day_specific",
+      "citation": "12 CFR 1026.19(f)(1)(ii)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "new_waiting_period",
+      "text": "A corrected Closing Disclosure and a new 3-business-day waiting period are required if the APR becomes inaccurate, the loan product changes, or a prepayment penalty is added.",
+      "citation": "12 CFR 1026.19(f)(2)(ii)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "12 CFR 1026.19, Certain mortgage and variable-rate transactions, CFPB",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/19/"
+    },
+    {
+      "label": "TILA-RESPA Integrated Disclosures (TRID), CFPB",
+      "url": "https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/tila-respa-integrated-disclosures/"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-lenders-meet-the-trid-clock-on-changed-circumstances",
+  "last_verified": "2026-12-01"
+}

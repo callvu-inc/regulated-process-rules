@@ -1,0 +1,68 @@
+{
+  "id": "us.mn.utility.medical-certificate",
+  "title": "Minnesota: medical certificate protection from utility disconnection",
+  "jurisdiction": {
+    "level": "state",
+    "country": "US",
+    "state": "MN",
+    "authority": "Minnesota Public Utilities Commission"
+  },
+  "applies_to": "Residential customers of Minnesota public utilities, municipal utilities and cooperative electric associations.",
+  "regulation": {
+    "name": "Minnesota medical certificate rule",
+    "citation": "Minn. Stat. 216B.098, subd. 5"
+  },
+  "clocks": [
+    {
+      "id": "written_after_phone",
+      "description": "Written certification is due after an initial certification by telephone.",
+      "starts": "phone_certification_received",
+      "duration": {
+        "amount": 5,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "Minn. Stat. 216B.098, subd. 5(a)"
+    },
+    {
+      "id": "certificate_period",
+      "description": "A certification may not extend beyond six months from the date of written certification, unless the utility extends it.",
+      "starts": "written_certification_date",
+      "duration": {
+        "amount": 6,
+        "unit": "calendar_months"
+      },
+      "citation": "Minn. Stat. 216B.098, subd. 5(c)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "utility_extension",
+      "text": "The utility may, at its sole discretion, extend a certification for up to 12 months.",
+      "citation": "Minn. Stat. 216B.098, subd. 5(d)"
+    },
+    {
+      "id": "renewal",
+      "text": "A certification may be renewed by the same or another qualified medical professional.",
+      "citation": "Minn. Stat. 216B.098, subd. 5(e)"
+    },
+    {
+      "id": "payment_agreement",
+      "text": "A customer in arrears must contact the utility and enter into a payment agreement that considers the household's financial circumstances.",
+      "citation": "Minn. Stat. 216B.098, subd. 5(f)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Minn. Stat. 216B.098, Residential customer protections (Minnesota Revisor of Statutes)",
+      "url": "https://www.revisor.mn.gov/statutes/cite/216B.098"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-utilities-prevent-disconnections-during-medical-holds",
+  "last_verified": "2026-12-01",
+  "note": "State rules also carry seasonal (winter or heat) protections and notice rules not covered here."
+}

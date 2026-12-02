@@ -1,0 +1,152 @@
+{
+  "id": "us.cfpb.reg-e.error-resolution",
+  "title": "Regulation E: resolving electronic fund transfer errors (disputes)",
+  "jurisdiction": {
+    "level": "federal",
+    "country": "US",
+    "authority": "Consumer Financial Protection Bureau"
+  },
+  "applies_to": "Banks and credit unions holding consumer accounts, for errors in electronic fund transfers (debit card, ACH, ATM, P2P and similar).",
+  "regulation": {
+    "name": "Regulation E",
+    "citation": "12 CFR 1005.11"
+  },
+  "day_definitions": {
+    "business_day": {
+      "text": "Any day on which the offices of the financial institution are open to the public for carrying on substantially all business functions.",
+      "citation": "12 CFR 1005.2(d)",
+      "default_excludes": [
+        "saturday",
+        "sunday",
+        "us_federal_holiday"
+      ],
+      "note": "The default assumes an institution open Monday to Friday and closed on federal holidays. Override with your own calendar."
+    }
+  },
+  "clocks": [
+    {
+      "id": "consumer_notice_window",
+      "description": "The consumer must report the error within 60 days after the institution sent the statement on which it first appeared.",
+      "starts": "statement_sent",
+      "duration": {
+        "amount": 60,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1005.11(b)(1)"
+    },
+    {
+      "id": "investigate",
+      "description": "Investigate and determine whether an error occurred.",
+      "starts": "notice_received",
+      "duration": {
+        "amount": 10,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "12 CFR 1005.11(c)(1)"
+    },
+    {
+      "id": "investigate_new_account",
+      "description": "Investigation period when the notice concerns a transfer within 30 days after the first deposit to a new account.",
+      "starts": "notice_received",
+      "duration": {
+        "amount": 20,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "12 CFR 1005.11(c)(3)(i)"
+    },
+    {
+      "id": "provisional_credit",
+      "description": "If the investigation will take longer than 10 business days, provisionally credit the account within 10 business days.",
+      "starts": "notice_received",
+      "duration": {
+        "amount": 10,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "12 CFR 1005.11(c)(2)(i)"
+    },
+    {
+      "id": "provisional_credit_notice",
+      "description": "Tell the consumer the amount and date of the provisional credit.",
+      "starts": "provisional_credit_given",
+      "duration": {
+        "amount": 2,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "12 CFR 1005.11(c)(2)(ii)"
+    },
+    {
+      "id": "extended_investigation",
+      "description": "Complete the investigation when provisional credit was given.",
+      "starts": "notice_received",
+      "duration": {
+        "amount": 45,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1005.11(c)(2)"
+    },
+    {
+      "id": "extended_investigation_90",
+      "description": "Extended period for new accounts, point-of-sale debit card transactions and transfers initiated outside the United States.",
+      "starts": "notice_received",
+      "duration": {
+        "amount": 90,
+        "unit": "calendar_days"
+      },
+      "citation": "12 CFR 1005.11(c)(3)(ii)"
+    },
+    {
+      "id": "report_results",
+      "description": "Report the results to the consumer after completing the investigation.",
+      "starts": "investigation_completed",
+      "duration": {
+        "amount": 3,
+        "unit": "business_days",
+        "excludes": [
+          "saturday",
+          "sunday",
+          "us_federal_holiday"
+        ]
+      },
+      "citation": "12 CFR 1005.11(c)(1), (c)(2)(iv)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "written_confirmation",
+      "text": "The institution may require written confirmation within 10 business days of an oral notice if it tells the consumer so when the oral notice is given.",
+      "citation": "12 CFR 1005.11(b)(2)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "12 CFR 1005.11, Procedures for resolving errors, CFPB",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/"
+    },
+    {
+      "label": "Regulation E (12 CFR Part 1005), CFPB",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-banks-meet-the-reg-e-dispute-clock",
+  "last_verified": "2026-12-01"
+}

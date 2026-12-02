@@ -1,0 +1,74 @@
+{
+  "id": "us.fcc.sim-swap-port-out",
+  "title": "FCC: SIM change and port-out fraud protections",
+  "jurisdiction": {
+    "level": "federal",
+    "country": "US",
+    "authority": "Federal Communications Commission"
+  },
+  "applies_to": "Commercial mobile radio service providers, including resellers.",
+  "regulation": {
+    "name": "Protecting Consumers from SIM-Swap and Port-Out Fraud (FCC 23-95)",
+    "citation": "47 CFR 64.2010(h) and 47 CFR 52.37"
+  },
+  "compliance_dates": [
+    {
+      "rule": "47 CFR 64.2010(h) (SIM change requests)",
+      "date": "2026-12-17",
+      "source": "Federal Register 2026-23400"
+    },
+    {
+      "rule": "47 CFR 52.37 (port-out requests)",
+      "date": "2026-12-18",
+      "source": "Federal Register 2026-23522"
+    }
+  ],
+  "clocks": [],
+  "requirements": [
+    {
+      "id": "secure_authentication",
+      "text": "Use secure methods reasonably designed to confirm the customer's identity before executing a SIM change. Readily available biographical information, account information, recent payment information and call detail information do not qualify, unless otherwise permitted.",
+      "citation": "47 CFR 64.2010(h)(1)"
+    },
+    {
+      "id": "port_out_authentication",
+      "text": "Authenticate port-out requests using secure methods before the number is ported.",
+      "citation": "47 CFR 52.37"
+    },
+    {
+      "id": "notify_customer",
+      "text": "Immediately notify the customer whenever a SIM change or port-out request is made on the account.",
+      "citation": "FCC 23-95, 88 FR 85794"
+    },
+    {
+      "id": "staff_access",
+      "text": "Employees who receive inbound customer communications may not access CPNI until the customer has been properly authenticated.",
+      "citation": "47 CFR 64.2010(h)(1)"
+    },
+    {
+      "id": "training",
+      "text": "Train employees to identify fraudulent SIM change requests and SIM swap fraud victims, and route them to specially trained employees.",
+      "citation": "47 CFR 64.2010(h)(7)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Protecting Consumers From SIM-Swap and Port-Out Fraud, final rule (Federal Register, Dec 8, 2023)",
+      "url": "https://www.federalregister.gov/documents/2023/12/08/2023-26338/protecting-consumers-from-sim-swap-and-port-out-fraud"
+    },
+    {
+      "label": "SIM change rules: compliance date December 17, 2026 (Federal Register 2026-23400)",
+      "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23400/protecting-consumers-from-sim-swap-and-port-out-fraud"
+    },
+    {
+      "label": "Port-out rules: compliance date December 18, 2026 (Federal Register 2026-23522)",
+      "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23522/protecting-consumers-from-sim-swap-and-port-out-fraud"
+    },
+    {
+      "label": "47 CFR 64.2010, eCFR",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U/section-64.2010"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-carriers-stop-sim-swap-and-port-out-fraud",
+  "last_verified": "2026-12-01"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "us.pa.utility.medical-certificate",
+  "title": "Pennsylvania: medical certificate protection from utility disconnection",
+  "jurisdiction": {
+    "level": "state",
+    "country": "US",
+    "state": "PA",
+    "authority": "Pennsylvania Public Utility Commission"
+  },
+  "applies_to": "Residential customers of Pennsylvania public utilities under 52 Pa. Code Chapter 56, Subchapter E.",
+  "regulation": {
+    "name": "Pennsylvania medical certificate rule",
+    "citation": "52 Pa. Code 56.111 to 56.118"
+  },
+  "clocks": [
+    {
+      "id": "pending_certificate",
+      "description": "Termination may not occur while a medical certification is being obtained.",
+      "starts": "utility_informed_of_illness",
+      "duration": {
+        "amount": 3,
+        "unit": "calendar_days"
+      },
+      "citation": "52 Pa. Code 56.112"
+    },
+    {
+      "id": "certificate_period",
+      "description": "Service may not be terminated for the period in the certificate; maximum 30 days per certificate (at least 30 days if no period is specified).",
+      "starts": "certificate_received",
+      "duration": {
+        "amount": 30,
+        "unit": "calendar_days"
+      },
+      "citation": "52 Pa. Code 56.114"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "renewals",
+      "text": "Certificates may be renewed. If the customer has not met the duty to pay current bills, renewals are limited to two 30-day certifications for the same set of arrearages.",
+      "citation": "52 Pa. Code 56.114(2), 56.116"
+    },
+    {
+      "id": "after_expiry",
+      "text": "After certifications expire, the utility may resume termination without a new written notice only if notice was mailed or delivered within the past 60 days.",
+      "citation": "52 Pa. Code 56.117"
+    }
+  ],
+  "sources": [
+    {
+      "label": "52 Pa. Code 56.114, Length of postponement; renewals",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/052/chapter56/s56.114.html"
+    },
+    {
+      "label": "52 Pa. Code 56.112, Postponement pending receipt of certificate",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/052/chapter56/s56.112.html"
+    },
+    {
+      "label": "52 Pa. Code 56.117, Termination upon expiration of medical certification",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/052/chapter56/s56.117.html"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-utilities-prevent-disconnections-during-medical-holds",
+  "last_verified": "2026-12-01",
+  "note": "State rules also carry seasonal (winter or heat) protections and notice rules not covered here."
+}

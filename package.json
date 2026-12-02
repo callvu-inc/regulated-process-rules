@@ -1,0 +1,15 @@
+{
+  "name": "regulated-process-rules",
+  "version": "0.1.0",
+  "description": "US regulatory deadlines and requirements for regulated customer processes, as structured data with official citations.",
+  "type": "module",
+  "license": "MIT AND CC-BY-4.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "example": "node examples/check-before-step.mjs"
+  },
+  "keywords": ["compliance", "regulation-e", "trid", "regulation-x", "fcc", "sim-swap", "utilities", "informed-consent", "ai-agents", "runtime-enforcement"],
+  "homepage": "https://callvu.com/questions",
+  "author": "Callvu, Inc."
+}

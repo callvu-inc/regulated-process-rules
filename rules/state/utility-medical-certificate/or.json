@@ -1,0 +1,89 @@
+{
+  "id": "us.or.utility.medical-certificate",
+  "title": "Oregon: medical certificate protection from utility disconnection",
+  "jurisdiction": {
+    "level": "state",
+    "country": "US",
+    "state": "OR",
+    "authority": "Oregon Public Utility Commission"
+  },
+  "applies_to": "Residential customers of Oregon electric and gas utilities.",
+  "regulation": {
+    "name": "Oregon medical certificate rule",
+    "citation": "OAR 860-021-0410"
+  },
+  "clocks": [
+    {
+      "id": "written_confirmation",
+      "description": "An oral certification or a customer's initial self-certification must be confirmed in writing by a qualified medical professional.",
+      "starts": "initial_certification",
+      "duration": {
+        "amount": 60,
+        "unit": "calendar_days"
+      },
+      "citation": "OAR 860-021-0410(2)"
+    },
+    {
+      "id": "certificate_period",
+      "description": "Valid for the certified period, but no longer than six months without renewal.",
+      "starts": "certification_date",
+      "duration": {
+        "amount": 6,
+        "unit": "calendar_months"
+      },
+      "citation": "OAR 860-021-0410(4)"
+    },
+    {
+      "id": "certificate_period_chronic",
+      "description": "No longer than 24 months for certificates specifying a chronic illness.",
+      "starts": "certification_date",
+      "duration": {
+        "amount": 24,
+        "unit": "calendar_months"
+      },
+      "citation": "OAR 860-021-0410(4)"
+    },
+    {
+      "id": "expiry_notice",
+      "description": "Written notice of the expiry date, at least 15 days before the certificate expires (counted backwards).",
+      "ends": "certificate_expiry",
+      "direction": "before",
+      "duration": {
+        "amount": 15,
+        "unit": "calendar_days"
+      },
+      "citation": "OAR 860-021-0410(4)"
+    },
+    {
+      "id": "time_payment_agreement",
+      "description": "If an overdue balance exists, the customer must enter a written time-payment agreement, or the utility may proceed under section (6).",
+      "starts": "certificate_filed",
+      "duration": {
+        "amount": 20,
+        "unit": "calendar_days"
+      },
+      "citation": "OAR 860-021-0410(6)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "self_certification",
+      "text": "A customer may self-certify that disconnection would significantly endanger physical health, subject to written confirmation by a qualified medical professional within 60 days.",
+      "citation": "OAR 860-021-0410(1), (2)"
+    },
+    {
+      "id": "amended",
+      "text": "Amended by PUC 4-2025, effective December 30, 2025.",
+      "citation": "OAR 860-021-0410, history"
+    }
+  ],
+  "sources": [
+    {
+      "label": "OAR 860-021-0410, Emergency medical certificate for residential electric and gas service (Oregon Secretary of State)",
+      "url": "https://secure.sos.state.or.us/oard/view.action?ruleNumber=860-021-0410"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-utilities-prevent-disconnections-during-medical-holds",
+  "last_verified": "2026-12-01",
+  "note": "State rules also carry seasonal (winter or heat) protections and notice rules not covered here."
+}

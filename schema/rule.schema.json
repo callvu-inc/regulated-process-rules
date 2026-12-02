@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rule.schema.json",
+  "title": "Regulated process rule",
+  "description": "One regulatory rule as structured data: what it applies to, the clocks it starts, the requirements it sets and the official sources it comes from.",
+  "type": "object",
+  "required": ["id", "title", "jurisdiction", "applies_to", "regulation", "clocks", "requirements", "sources", "last_verified"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9.-]+$" },
+    "title": { "type": "string" },
+    "jurisdiction": {
+      "type": "object",
+      "required": ["level", "country", "authority"],
+      "properties": {
+        "level": { "enum": ["federal", "state"] },
+        "country": { "type": "string" },
+        "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "authority": { "type": "string" }
+      }
+    },
+    "applies_to": { "type": "string" },
+    "regulation": {
+      "type": "object",
+      "required": ["name", "citation"],
+      "properties": { "name": { "type": "string" }, "citation": { "type": "string" } }
+    },
+    "status_note": { "type": "string" },
+    "compliance_dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "date"],
+        "properties": { "rule": { "type": "string" }, "date": { "type": "string", "format": "date" }, "source": { "type": "string" } }
+      }
+    },
+    "day_definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "citation"],
+        "properties": {
+          "text": { "type": "string" },
+          "citation": { "type": "string" },
+          "default_excludes": { "$ref": "#/$defs/excludes" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "clocks": { "type": "array", "items": { "$ref": "#/$defs/clock" } },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "citation"],
+        "properties": { "id": { "type": "string" }, "text": { "type": "string" }, "citation": { "type": "string" } }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+      }
+    },
+    "explainer": { "type": "string", "format": "uri" },
+    "note": { "type": "string" },
+    "last_verified": { "type": "string", "format": "date" }
+  },
+  "$defs": {
+    "excludes": {
+      "type": "array",
+      "items": { "enum": ["saturday", "sunday", "us_federal_holiday"] }
+    },
+    "clock": {
+      "type": "object",
+      "required": ["id", "description", "duration", "citation"],
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "starts": { "type": "string", "description": "The event the clock counts from." },
+        "ends": { "type": "string", "description": "The event the clock counts back from, when direction is before." },
+        "direction": { "enum": ["after", "before"], "default": "after" },
+        "condition": { "type": "string" },
+        "day_definition": { "type": "string" },
+        "duration": {
+          "type": "object",
+          "required": ["amount", "unit"],
+          "properties": {
+            "amount": { "type": "integer", "minimum": 0 },
+            "unit": { "enum": ["calendar_days", "business_days", "calendar_months"] },
+            "excludes": { "$ref": "#/$defs/excludes" },
+            "note": { "type": "string" }
+          }
+        },
+        "citation": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "us.ma.utility.medical-certificate",
+  "title": "Massachusetts: medical certificate protection from utility disconnection",
+  "jurisdiction": {
+    "level": "state",
+    "country": "US",
+    "state": "MA",
+    "authority": "Massachusetts Department of Public Utilities"
+  },
+  "applies_to": "Residential customers of Massachusetts gas, electric and water companies under DPU jurisdiction.",
+  "regulation": {
+    "name": "Massachusetts medical certificate rule",
+    "citation": "220 CMR 25.03"
+  },
+  "clocks": [
+    {
+      "id": "written_after_phone",
+      "description": "After a telephone claim of serious illness, the certifying professional must forward a written certificate.",
+      "starts": "phone_notice",
+      "duration": {
+        "amount": 7,
+        "unit": "calendar_days"
+      },
+      "citation": "220 CMR 25.03(2)"
+    },
+    {
+      "id": "renewal_serious",
+      "description": "Serious illness certifications are renewed quarterly.",
+      "starts": "certification_date",
+      "duration": {
+        "amount": 3,
+        "unit": "calendar_months"
+      },
+      "citation": "220 CMR 25.03(4)"
+    },
+    {
+      "id": "renewal_chronic",
+      "description": "Where the illness is certified as chronic, the certificate is renewed every six months.",
+      "starts": "certification_date",
+      "duration": {
+        "amount": 6,
+        "unit": "calendar_months"
+      },
+      "citation": "220 CMR 25.03(4)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "financial_hardship",
+      "text": "Protection applies only when the customer cannot pay the overdue bill because of financial hardship.",
+      "citation": "220 CMR 25.03(1)"
+    },
+    {
+      "id": "who_certifies",
+      "text": "A registered physician, physician assistant, nurse practitioner or local board of health official certifies the illness.",
+      "citation": "220 CMR 25.03(2)"
+    }
+  ],
+  "sources": [
+    {
+      "label": "220 CMR 25.00, Billing and termination procedures (Massachusetts DPU)",
+      "url": "https://www.mass.gov/doc/220-cmr-25-billing-and-termination-procedures-of-the-department-of-public-utilities/download"
+    }
+  ],
+  "explainer": "https://callvu.com/questions/how-utilities-prevent-disconnections-during-medical-holds",
+  "last_verified": "2026-12-01",
+  "note": "State rules also carry seasonal (winter or heat) protections and notice rules not covered here."
+}

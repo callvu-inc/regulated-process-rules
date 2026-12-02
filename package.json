@@ -1,15 +1,56 @@
 {
-  "name": "regulated-process-rules",
+  "name": "@callvu/regulated-process-rules",
   "version": "0.1.0",
   "description": "US regulatory deadlines and requirements for regulated customer processes, as structured data with official citations.",
   "type": "module",
+  "main": "lib/rules.mjs",
+  "exports": {
+    ".": "./lib/rules.mjs",
+    "./deadline": "./lib/deadline.mjs",
+    "./holidays": "./lib/holidays.mjs",
+    "./rules/*": "./rules/*",
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "rules/",
+    "schema/",
+    "examples/",
+    "LICENSE",
+    "LICENSE-DATA",
+    "README.md"
+  ],
   "license": "MIT AND CC-BY-4.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "example": "node examples/check-before-step.mjs"
   },
-  "keywords": ["compliance", "regulation-e", "trid", "regulation-x", "fcc", "sim-swap", "utilities", "informed-consent", "ai-agents", "runtime-enforcement"],
-  "homepage": "https://callvu.com/questions",
-  "author": "Callvu, Inc."
+  "keywords": [
+    "compliance",
+    "regulation-e",
+    "trid",
+    "regulation-x",
+    "fcc",
+    "sim-swap",
+    "utilities",
+    "informed-consent",
+    "ai-agents",
+    "runtime-enforcement"
+  ],
+  "homepage": "https://github.com/callvu-inc/regulated-process-rules#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/callvu-inc/regulated-process-rules.git"
+  },
+  "bugs": {
+    "url": "https://github.com/callvu-inc/regulated-process-rules/issues"
+  },
+  "author": "Callvu, Inc.",
+  "publishConfig": {
+    "access": "public"
+  }
 }

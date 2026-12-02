@@ -21,7 +21,7 @@ Each file follows [schema/rule.schema.json](schema/rule.schema.json): what the r
 
 ## Use it
 
-Node 20 or later, no dependencies.
+Node 20 or later, no dependencies. Install with `npm install @callvu/regulated-process-rules`, or clone this repository.
 
 ```js
 import { rule, clock } from "./lib/rules.mjs";
